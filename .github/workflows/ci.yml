@@ -31,7 +31,7 @@ jobs:
       - name: Format
         run: mvn -B -q spotless:check
       - name: Build and test
-        run: mvn -B -ntp -f backend/pom.xml verify
+        run: mvn -B verify
       - uses: actions/upload-artifact@v4
         if: always()
         with:
