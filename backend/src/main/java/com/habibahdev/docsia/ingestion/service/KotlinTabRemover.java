@@ -1,6 +1,5 @@
-package com.habibahdev.docsia.ingestion.service.Impl;
+package com.habibahdev.docsia.ingestion.service;
 
-import com.habibahdev.docsia.ingestion.service.AsciiDocProcessor;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package com.habibahdev.docsia.ingestion.service.Impl;
+package com.habibahdev.docsia.ingestion.service;
 
 import java.util.ArrayDeque;
 import java.util.Deque;

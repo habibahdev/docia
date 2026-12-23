@@ -1,7 +1,6 @@
-package com.habibahdev.docsia.ingestion.service.Impl;
+package com.habibahdev.docsia.ingestion.service;
 
 import com.habibahdev.docsia.ingestion.exception.IngestionException;
-import com.habibahdev.docsia.ingestion.service.AsciiDocProcessor;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
