@@ -3,6 +3,7 @@ package com.habibahdev.docsia.ingestion.service.Impl;
 import com.habibahdev.docsia.ingestion.dto.ParsedSection;
 import com.habibahdev.docsia.ingestion.exception.IngestionException;
 import com.habibahdev.docsia.ingestion.service.AsciiDocProcessor;
+import com.habibahdev.docsia.ingestion.service.DelimitedBlockTracker;
 import com.habibahdev.docsia.ingestion.service.DocumentationParser;
 import java.io.IOException;
 import java.nio.file.Files;
