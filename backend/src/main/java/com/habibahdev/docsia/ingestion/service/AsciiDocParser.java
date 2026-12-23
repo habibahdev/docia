@@ -2,7 +2,6 @@ package com.habibahdev.docsia.ingestion.service;
 
 import com.habibahdev.docsia.ingestion.dto.ParsedSection;
 import com.habibahdev.docsia.ingestion.exception.IngestionException;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
