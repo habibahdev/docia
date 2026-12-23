@@ -4,7 +4,7 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.regex.Pattern;
 
-public class DelimitedBlockTracker {
+class DelimitedBlockTracker {
   private static final Pattern DELIMITER =
       Pattern.compile("(-{4}|\\.{4}|={4,}|\\|===|\\+{4}|/{4}|\\*{4}|_{4})");
   private static final Pattern VERBATIM = Pattern.compile("(-{4}|\\.{4}|\\+{4}|/{4})");
