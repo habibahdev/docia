@@ -33,18 +33,20 @@ public class GeminiAnswerGenerator implements AnswerGenerator {
         passages.stream()
             .map(passage -> "[" + passage.getSection() + "]\n" + passage.getContent())
             .collect(Collectors.joining("\n\n"));
-    return client
-        .prompt()
-        .advisors(AdvisorParams.ENABLE_NATIVE_STRUCTURED_OUTPUT)
-        .system(INSTRUCTIONS)
-        .user(
-            "Passages:\n"
-                + context
-                + "\n\nHistory:\n"
-                + ConversationHistory.format(history)
-                + "\n\nQuestion: "
-                + question)
-        .call()
-        .entity(GeneratedAnswer.class);
+    return AiCalls.execute(
+        () ->
+            client
+                .prompt()
+                .advisors(AdvisorParams.ENABLE_NATIVE_STRUCTURED_OUTPUT)
+                .system(INSTRUCTIONS)
+                .user(
+                    "Passages:\n"
+                        + context
+                        + "\n\nHistory:\n"
+                        + ConversationHistory.format(history)
+                        + "\n\nQuestion: "
+                        + question)
+                .call()
+                .entity(GeneratedAnswer.class));
   }
 }

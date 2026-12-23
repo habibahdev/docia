@@ -1,5 +1,6 @@
 package com.habibahdev.docsia.search.service;
 
+import com.habibahdev.docsia.ai.service.AiCalls;
 import com.habibahdev.docsia.search.config.SearchProperties;
 import com.habibahdev.docsia.search.dto.SearchResult;
 import com.habibahdev.docsia.search.repository.ChunkSearchRepository;
@@ -24,7 +25,7 @@ public class SearchService {
   }
 
   public List<SearchResult> search(String query) {
-    String vector = Arrays.toString(embeddingModel.embed(query));
+    String vector = Arrays.toString(AiCalls.execute(() -> embeddingModel.embed(query)));
     return repository.search(vector, query, properties.minSimilarity(), properties.topK());
   }
 }
