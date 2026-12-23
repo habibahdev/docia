@@ -2,6 +2,8 @@ package com.habibahdev.docsia.ingestion.service.Impl;
 
 import com.habibahdev.docsia.ingestion.dto.ParsedSection;
 import com.habibahdev.docsia.ingestion.exception.IngestionException;
+import com.habibahdev.docsia.ingestion.service.AsciiDocProcessor;
+import com.habibahdev.docsia.ingestion.service.DocumentationParser;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -10,9 +12,6 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
-
-import com.habibahdev.docsia.ingestion.service.AsciiDocProcessor;
-import com.habibahdev.docsia.ingestion.service.DocumentationParser;
 import org.springframework.stereotype.Component;
 
 @Component
