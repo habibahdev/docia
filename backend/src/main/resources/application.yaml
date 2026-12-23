@@ -38,6 +38,9 @@ spring:
         distance-type: COSINE_DISTANCE
         dimensions: 768
         table-name: vector_store
+search:
+  min-similarity: 0.6
+  top-k: 5
 
 server:
   port: 8080
