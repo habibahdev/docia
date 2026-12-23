@@ -23,11 +23,14 @@ public class QueryRewriter {
   }
 
   public String rewrite(String question, List<Message> history) {
-    return client
-        .prompt()
-        .system(INSTRUCTIONS)
-        .user("History:\n" + ConversationHistory.format(history) + "\nQuestion: " + question)
-        .call()
-        .content();
+    return AiCalls.execute(
+        () ->
+            client
+                .prompt()
+                .system(INSTRUCTIONS)
+                .user(
+                    "History:\n" + ConversationHistory.format(history) + "\nQuestion: " + question)
+                .call()
+                .content());
   }
 }
