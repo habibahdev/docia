@@ -27,10 +27,10 @@ services:
       DB_URL: jdbc:postgresql://db:5432/docsia
       DB_USER: ${DB_USER:-docsia}
       DB_PASSWORD: ${DB_PASSWORD:-docsia}
-      #GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      #GEMINI_CHAT_MODEL: ${GEMINI_CHAT_MODEL:-gemini-2.5-flash}
-      #GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-gemini-embedding-001}
-      #DOCSIA_ADMIN_KEY: ${DOCSIA_ADMIN_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_CHAT_MODEL: ${GEMINI_CHAT_MODEL:-gemini-3.5-flash-lite}
+      SPRING_AI_GOOGLE_GENAI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-gemini-embedding-001}
       DOCSIA_CORS_ORIGINS: ${DOCSIA_CORS_ORIGINS:-http://localhost:4200}
       DOCSIA_INGESTION_SCHEDULER: ${DOCSIA_INGESTION_SCHEDULER:-false}
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
@@ -43,6 +43,8 @@ services:
       retries: 5
       start_period: 40s
     restart: unless-stopped
+    volumes:
+      - ./spring-framework:/app/spring-framework:ro
 
 volumes:
   pgdata:

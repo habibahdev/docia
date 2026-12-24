@@ -4,7 +4,7 @@ import java.nio.file.Path;
 import java.time.Duration;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-@ConfigurationProperties("ingestion")
+@ConfigurationProperties("docsia.ingestion")
 public record IngestionProperties(
     Path sourceDir,
     String technology,
