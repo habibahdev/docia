@@ -77,11 +77,11 @@ docsia:
   ingestion:
     technology: spring-framework
     version: 6.1.x
-    source-dir: ${DOCS_DIR:../../spring-framework}
+    source-dir: ${DOCS_DIR:/app/spring-framework}
     path-filter: core/beans
     max-chunk-chars: 4000
     batch-size: 20
-    pause: 5s
+    pause: 15s
     scheduler:
       enabled: ${DOCSIA_INGESTION_SCHEDULER:false}
       cron: "0 0 3 * * *"
