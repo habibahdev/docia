@@ -30,7 +30,7 @@
 		<sonar.projectKey>habibahdev_docsia</sonar.projectKey>
 		<sonar.host.url>https://sonarcloud.io</sonar.host.url>
 		<sonar.coverage.exclusions>**/DocsiaApplication.java,**/config/**</sonar.coverage.exclusions>
-		<cucumber.version>7.27.0</cucumber.version>
+		<cucumber.version>7.34.8</cucumber.version>
 	</properties>
 
 	<dependencies>
@@ -121,6 +121,13 @@
 		<dependency>
 			<groupId>io.cucumber</groupId>
 			<artifactId>cucumber-java</artifactId>
+			<version>${cucumber.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>io.cucumber</groupId>
+			<artifactId>cucumber-spring</artifactId>
+			<version>${cucumber.version}</version>
 			<scope>test</scope>
 		</dependency>
 		<dependency>

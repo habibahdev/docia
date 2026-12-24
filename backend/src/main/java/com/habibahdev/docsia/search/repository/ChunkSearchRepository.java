@@ -13,11 +13,11 @@ public interface ChunkSearchRepository extends Repository<Chunk, Long> {
       value =
 """
     with semantic as (
-        select c.id, row_number() over (order by c.embedding <==> cast(:embedding as vector)) as position_rank
+        select c.id, row_number() over (order by c.embedding <=> cast(:embedding as vector)) as position_rank
         from chunk c join documentation_version v on v.id = c.version_id
         where v.status = 'READY'
-        and 1 - (c.embedding <==> cast(:embedding as vector)) >= :minSimilarity
-        order by c.embedding <==> cast(:embedding as vector)
+        and 1 - (c.embedding <=> cast(:embedding as vector)) >= :minSimilarity
+        order by c.embedding <=> cast(:embedding as vector)
         limit 20
     ), keyword as (
         select c.id, row_number() over (order by ts_rank_cd(c.search_text, q) desc) as position_rank
