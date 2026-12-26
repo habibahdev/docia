@@ -1,1 +1,57 @@
 /* You can add global styles to this file, and also import other style files */
+@import 'highlight.js/styles/github-dark.min.css';
+
+body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1rem 1rem 7rem;
+  font-family: system-ui, sans-serif;
+}
+
+header {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+}
+
+header h1 {
+  flex: 1;
+}
+
+article {
+  margin: 1rem 0;
+}
+
+article.user {
+  background: #eef2ff;
+  color: #111;
+  padding: .5rem 1rem;
+  border-radius: 8px;
+}
+
+pre {
+  overflow-x: auto;
+  border-radius: 8px;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 760px;
+  margin: auto;
+  display: flex;
+  gap: .5rem;
+  padding: 1rem;
+  background: Canvas;
+}
+
+textarea{
+  flex: 1;
+  resize: none;
+}

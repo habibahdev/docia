@@ -1,11 +1,9 @@
 import { Component, signal } from '@angular/core';
+import {ChatPage} from './features/chat/chat-page';
 
 @Component({
-  imports: [],
+  imports: [ChatPage],
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  template: '<app-chat-page/>',
 })
-export class App {
-  protected readonly title = signal('frontend');
-}
+export class App {}
