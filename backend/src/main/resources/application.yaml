@@ -33,7 +33,7 @@ spring:
             dimensions: 768
     vectorstore:
       pgvector:
-        initialize-schema: false
+        initialize-schema: true
         index-type: HNSW
         distance-type: COSINE_DISTANCE
         dimensions: 768

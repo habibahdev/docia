@@ -18,7 +18,9 @@ services:
     restart: unless-stopped
 
   backend:
-    build: ./backend
+    image: docsia-backend:local
+    build:
+      context: ./backend
     container_name: docsia-backend
     depends_on:
       db:
@@ -46,5 +48,42 @@ services:
     volumes:
       - ./spring-framework:/app/spring-framework:ro
 
+  ingest:
+    image: docsia-backend:local
+    pull_policy: never
+    container_name: docsia-ingest
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/docsia
+      DB_USER: ${DB_USER:-docsia}
+      DB_PASSWORD: ${DB_PASSWORD:-docsia}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_CHAT_MODEL: ${GEMINI_CHAT_MODEL:-gemini-3.5-flash-lite}
+      SPRING_AI_GOOGLE_GENAI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-gemini-embedding-001}
+      SPRING_PROFILES_ACTIVE: ingest
+      DOCS_DIR: /app/spring-framework
+      DOCSIA_INGESTION_SCHEDULER: "false"
+    volumes:
+      - ./spring-framework:/app/spring-framework:ro
+    restart: "no"
+
+  frontend:
+    image: node:22-alpine
+    container_name: docisa-frontend
+    working_dir: /app
+    depends_on:
+      - backend
+    ports:
+      - "4200:4200"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    command: sh -c "npm install && npx ng serve --host 0.0.0.0 --proxy-config proxy.conf.json"
+    restart: unless-stopped
+
 volumes:
   pgdata:
+  frontend_node_modules:
